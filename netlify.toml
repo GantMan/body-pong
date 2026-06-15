@@ -1,0 +1,17 @@
+# Netlify build configuration for the Vite app.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# SPA-style fallback: serve index.html for any route.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# getUserMedia (webcam) requires a secure context; Netlify serves HTTPS, and
+# these headers keep the camera permission prompt working as expected.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Permissions-Policy = "camera=(self)"
