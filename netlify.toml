@@ -3,6 +3,10 @@
   command = "npm run build"
   publish = "dist"
 
+# Match local Node so the CI build (tsc + vite) behaves identically.
+[build.environment]
+  NODE_VERSION = "20"
+
 # SPA-style fallback: serve index.html for any route.
 [[redirects]]
   from = "/*"
